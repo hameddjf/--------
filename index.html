@@ -1,9 +1,71 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f3eb">
+  <meta name="theme-color" content="#172b28">
   <meta name="description" content="قالیشویی و مبل‌شویی نَفَس؛ انتخاب تصویری خدمات و ثبت سریع درخواست استعلام قیمت.">
   <title>نَفَس | خدمات قالیشویی و مبل‌شویی</title>
   <!-- تمام تصاویر به‌صورت WebP داخل همین فایل قرار گرفته‌اند؛ بارگذاری تصویر از میزبان خارجی لازم نیست. -->
@@ -11,7 +73,7 @@
     :root{
       --ink:#172b28;--ink-soft:#324743;--muted:#75817a;--paper:#f5f3eb;--paper-2:#ecebe2;
       --white:#fffefa;--lime:#d9ed79;--lime-2:#c6df58;--coral:#e98a70;--line:rgba(23,43,40,.12);
-      --shadow:0 24px 70px rgba(22,42,38,.14);--r-xl:34px;--r-lg:24px;--r-md:17px;--max:1200px;
+      --shadow:0 24px 70px rgba(22,42,38,.14);--social-ribbon-h:44px;--r-xl:34px;--r-lg:24px;--r-md:17px;--max:1200px;
     }
     *{box-sizing:border-box}
     html{scroll-behavior:smooth;scroll-padding-top:100px}
@@ -29,8 +91,48 @@
     .section-head h2{font-size:clamp(28px,4vw,46px);line-height:1.35;letter-spacing:-.045em;margin:9px 0 0}.section-head p{max-width:330px;color:var(--muted);font-size:13px;margin:0;line-height:2}
     .brand{display:inline-flex;align-items:center;gap:10px;font-weight:900}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:15px 15px 15px 5px;background:var(--lime);transform:rotate(-5deg);font-size:21px}.brand-name{font-size:21px;line-height:1}.brand-sub{display:block;margin-top:5px;color:var(--muted);font:700 8px Arial,sans-serif;letter-spacing:.13em;direction:ltr}
 
+    /* Persistent social contact ribbon */
+    .social-ribbon{position:sticky;top:0;z-index:100;min-height:var(--social-ribbon-h);color:#f7f8f2;background:#172b28;border-bottom:1px solid rgba(255,255,255,.1);box-shadow:0 5px 18px rgba(15,31,27,.10)}
+    .social-ribbon-inner{width:min(var(--max),calc(100% - 48px));min-height:var(--social-ribbon-h);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .social-ribbon-label{display:flex;align-items:center;gap:9px;white-space:nowrap;flex-shrink:0}
+    .social-ribbon-label b{font-size:10px;font-weight:900;letter-spacing:-.01em}.social-name-compact{display:none}
+    .social-ribbon-label small{font-size:9px;color:#b9c6bd}
+    .social-ribbon-live{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(217,237,121,.12);animation:socialPulse 2.6s ease-in-out infinite}
+    @keyframes socialPulse{0%,100%{box-shadow:0 0 0 4px rgba(217,237,121,.10)}50%{box-shadow:0 0 0 7px rgba(217,237,121,.04)}}
+    .social-ribbon-links{display:flex;align-items:center;justify-content:flex-end;gap:7px;min-width:0}
+    .social-link{height:31px;padding:0 11px 0 12px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#fff;background:rgba(255,255,255,.075);font-size:9px;font-weight:900;white-space:nowrap;transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+    .social-link:hover{transform:translateY(-2px);background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.32);box-shadow:0 5px 14px rgba(0,0,0,.13)}
+    .social-link:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+    .social-mark{width:19px;height:19px;flex:0 0 19px;display:grid;place-items:center;border-radius:50%;overflow:hidden}
+    .social-mark svg{width:100%;height:100%;display:block}
+    .social-mark.instagram{background:linear-gradient(135deg,#7756d8 0%,#d84290 48%,#f2a13a 100%);border-radius:6px}
+    .social-mark.whatsapp{background:#20bd63}
+    .social-mark.telegram{background:#229ed9}
+    .social-mark.rubika{background:#fff;border-radius:6px;padding:1px}
+    .social-link[data-social-link="rubika"]{padding-inline:9px 11px}
+    .social-ribbon-hint{color:#c2cec5;font-size:9px;white-space:nowrap}
+    @media(max-width:760px){
+      :root{--social-ribbon-h:43px}
+      .social-ribbon{min-height:var(--social-ribbon-h)}
+      .social-ribbon-inner{width:calc(100% - 18px);min-height:var(--social-ribbon-h);gap:7px}
+      .social-ribbon-label{gap:6px}
+      .social-ribbon-label b{font-size:9px}
+      .social-ribbon-label small,.social-ribbon-hint{display:none}
+      .social-ribbon-links{flex:1;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:3px 1px;justify-content:flex-start}
+      .social-ribbon-links::-webkit-scrollbar{display:none}
+      .social-link{height:30px;padding:0 8px;gap:5px;font-size:9px}.social-name-full{display:none}.social-name-compact{display:inline}
+      .social-mark{width:18px;height:18px;flex-basis:18px}
+      .social-link[data-social-link="rubika"]{padding-inline:7px 8px}
+    }
+    @media(max-width:370px){
+      .social-ribbon-inner{width:calc(100% - 12px);gap:5px}
+      .social-ribbon-label b{font-size:8px}
+      .social-link{padding-inline:6px;font-size:8px;gap:4px}
+      .social-ribbon-links{gap:4px}
+    }
+
     /* Desktop header */
-    .desktop-header{position:sticky;top:0;z-index:40;background:rgba(245,243,235,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(23,43,40,.07)}
+    .desktop-header{position:sticky;top:var(--social-ribbon-h);z-index:40;background:rgba(245,243,235,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(23,43,40,.07)}
     .desktop-nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.desktop-links{display:flex;align-items:center;gap:28px;list-style:none;padding:0;margin:0}.desktop-links a{font-size:12px;font-weight:800;color:#52615a;transition:color .2s}.desktop-links a:hover{color:var(--ink)}.nav-tools{display:flex;align-items:center;gap:12px}.nav-call{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;direction:ltr}.nav-call .call-icon{width:37px;height:37px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;direction:rtl}
 
     /* Desktop hero: image-led composition + order-first panel */
@@ -79,7 +181,7 @@
     .footer{padding:48px 0 22px;background:#122320;color:white}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}.footer .brand-name{color:white}.footer .brand-sub{color:#9ba99f}.footer-copy{font-size:10px;color:#aebbb2;max-width:340px}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:10px;color:#c0cbc3}.footer-bottom{padding-top:17px;margin-top:30px;border-top:1px solid rgba(255,255,255,.13);font-size:9px;color:#82948a}
 
     /* Mobile has its own composition, not a squeezed desktop hero */
-    .mobile-topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(245,243,235,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(23,43,40,.07)}.mobile-top-actions{display:flex;align-items:center;gap:8px}.mobile-icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.66);font-size:17px}
+    .mobile-topbar{position:sticky;top:var(--social-ribbon-h);z-index:60;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(245,243,235,.93);backdrop-filter:blur(16px);border-bottom:1px solid rgba(23,43,40,.07)}.mobile-top-actions{display:flex;align-items:center;gap:8px}.mobile-icon-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.66);font-size:17px}
     .mobile-hero{padding:10px 12px 0}.mobile-cover{position:relative;height:clamp(390px,105vw,540px);overflow:hidden;border-radius:28px;background:#d5d0c4;isolation:isolate}.mobile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,31,26,.1) 3%,rgba(12,31,26,.08) 30%,rgba(12,31,26,.82) 100%)}.mobile-cover img{position:absolute;inset:0;z-index:-1;animation:slowZoom 20s ease-in-out infinite alternate}.mobile-cover-top{position:absolute;z-index:2;top:17px;right:17px;left:17px;display:flex;align-items:center;justify-content:space-between;color:white}.mobile-cover-top .brand{filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}.mobile-cover-top .brand-sub{color:rgba(255,255,255,.78)}.mobile-live{padding:7px 10px;border:1px solid rgba(255,255,255,.45);border-radius:99px;background:rgba(255,255,255,.17);backdrop-filter:blur(10px);font-size:9px;font-weight:900}.mobile-cover-copy{position:absolute;z-index:2;right:20px;left:20px;bottom:24px;color:white}.mobile-cover-copy .mobile-kicker{display:inline-flex;padding:5px 9px;border-radius:99px;background:rgba(217,237,121,.95);color:var(--ink);font-size:9px;font-weight:900}.mobile-cover-copy h1{font-size:clamp(34px,9vw,49px);line-height:1.32;letter-spacing:-.05em;margin:12px 0 7px}.mobile-cover-copy p{margin:0;max-width:300px;color:rgba(255,255,255,.84);font-size:11px;line-height:1.9}.mobile-cover-thumbs{position:absolute;z-index:3;left:15px;bottom:18px;display:flex;gap:6px}.mobile-cover-thumbs span{width:37px;height:47px;border:2px solid rgba(255,255,255,.9);border-radius:10px;overflow:hidden;box-shadow:0 5px 13px rgba(0,0,0,.18);transform:rotate(-5deg)}.mobile-cover-thumbs span:nth-child(2){transform:rotate(4deg) translateY(-5px)}.mobile-cover-thumbs span:nth-child(3){transform:rotate(7deg)}
     .mobile-order-card{position:relative;z-index:5;margin:-18px 9px 0;padding:17px 15px 15px;border-radius:22px;background:var(--white);box-shadow:0 18px 45px rgba(23,43,40,.15);border:1px solid rgba(255,255,255,.8)}.mobile-order-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.mobile-order-title b{font-size:13px}.mobile-order-title small{font-size:9px;color:var(--muted)}.mobile-choice-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mobile-choice{padding:8px 4px;border:1px solid var(--line);border-radius:13px;background:#faf9f4;color:var(--ink);text-align:center;min-width:0;transition:.2s}.mobile-choice.active{background:#f0f5dc;border-color:#a9c45a;box-shadow:inset 0 0 0 1px #bfd66b}.mobile-choice .mini-photo{display:block;width:100%;height:62px;border-radius:9px;overflow:hidden;margin-bottom:6px;background:#ddd}.mobile-choice .mini-photo img{transition:transform .5s}.mobile-choice:active .mini-photo img{transform:scale(1.1)}.mobile-choice b{display:block;font-size:9px;white-space:nowrap}.mobile-choice small{display:block;color:var(--muted);font-size:8px}
     .mobile-order-cta{width:100%;margin-top:12px;min-height:49px}.mobile-order-note{text-align:center;color:var(--muted);font-size:9px;margin-top:8px}
@@ -117,7 +219,37 @@
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
-<body data-design-version="3.0">
+<body data-design-version="4.0-social-ribbon">
+  <!-- Shared, always-visible social links ribbon. Add the real profile URLs in SOCIAL_LINKS below. -->
+  <aside class="social-ribbon" aria-label="راه‌های ارتباطی نَفَس">
+    <div class="social-ribbon-inner">
+      <div class="social-ribbon-label"><span class="social-ribbon-live" aria-hidden="true"></span><b>راه ارتباطی</b><small>راه ارتباطی دلخواهت رو انتخاب کن</small></div>
+      <nav class="social-ribbon-links" aria-label="شبکه‌های اجتماعی">
+        <a class="social-link" href="#social-instagram" data-social-link="instagram" aria-label="اینستاگرام نَفَس">
+          <span class="social-mark instagram" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.6" r="1" fill="white" stroke="none"/></svg></span><span class="social-name-full">اینستاگرام</span><span class="social-name-compact">اینستا</span>
+        </a>
+        <a class="social-link" href="#social-whatsapp" data-social-link="whatsapp" aria-label="واتساپ نَفَس">
+          <span class="social-mark whatsapp" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 11.7a8.2 8.2 0 0 1-12.1 7.2L3 20l1.2-4.8a8.2 8.2 0 1 1 16-3.5Z"/><path d="M8.5 8.1c.3-.6.6-.6 1-.6h.4c.2 0 .4.1.5.4l.8 1.8c.1.2.1.4-.1.6l-.6.8c-.2.2-.2.4 0 .7.6 1.1 1.5 1.9 2.6 2.5.3.2.5.2.7-.1l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.5 0 .5-.3 1.3-.8 1.7-.5.4-1.1.6-1.8.5-1-.1-2.2-.6-3.6-1.5-1.6-1.1-2.7-2.6-3.1-3.4-.5-.9-.7-1.8-.5-2.5.1-.5.5-1 1-1.2Z" fill="white" stroke="none"/></svg></span><span>واتساپ</span>
+        </a>
+        <a class="social-link" href="#social-telegram" data-social-link="telegram" aria-label="تلگرام نَفَس">
+          <span class="social-mark telegram" aria-hidden="true"><svg viewBox="0 0 24 24" fill="white"><path d="M20.7 4.2 17.5 20c-.2 1.1-.9 1.4-1.8.9l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L5.1 13.8.3 12.3c-1-.3-1-1 .2-1.5L19.2 3.7c.9-.3 1.7.2 1.5.5Z"/></svg></span><span>تلگرام</span>
+        </a>
+        <!-- نشان روبیکا بازسازی وکتوری از Rubika Icon اثر CyberAdjoint در Wikimedia Commons است: https://commons.wikimedia.org/wiki/File:Rubika_Icon.png — CC BY-SA 4.0 (با ذکر منبع). -->
+        <a class="social-link" href="#social-rubika" data-social-link="rubika" aria-label="روبیکا نَفَس">
+          <span class="social-mark rubika" aria-hidden="true"><svg viewBox="0 0 32 32" role="img" aria-label="نشان روبیکا">
+            <defs><clipPath id="rubikaHex"><path d="M16 1.1c.9 0 1.8.2 2.6.7l8.1 4.7c.9.5 1.4 1.5 1.4 2.5v9.4c0 1-.5 2-1.4 2.5l-8.1 4.7c-.8.5-1.7.7-2.6.7s-1.8-.2-2.6-.7l-8.1-4.7c-.9-.5-1.4-1.5-1.4-2.5V9c0-1 .5-2 1.4-2.5l8.1-4.7c.8-.5 1.7-.7 2.6-.7Z"/></clipPath></defs>
+            <g clip-path="url(#rubikaHex)">
+              <rect width="32" height="32" fill="#f8f8f8"/>
+              <path d="M16 1 16 9 4 8Z" fill="#b8ce01"/><path d="M16 1 28 8 16 13Z" fill="#42b978"/><path d="M28 8 28 16 23 16 16 13Z" fill="#55c9b2"/><path d="M28 16 28 24 16 23 16 17Z" fill="#67479c"/><path d="M28 24 16 31 16 23Z" fill="#ed674c"/><path d="M16 31 4 24 16 23Z" fill="#e7a92c"/><path d="M4 24 4 16 9 16 16 23Z" fill="#46b8ad"/><path d="M4 16 4 8 16 13 9 16Z" fill="#ed5b58"/>
+              <path d="M16 8.7 23.1 12.8 16 17 8.9 12.8Z" fill="#fff"/><path d="M8.9 12.8 16 17 16 25 8.9 20.8Z" fill="#f1f1f1"/><path d="M23.1 12.8 16 17 16 25 23.1 20.8Z" fill="#fff"/>
+            </g>
+          </svg></span><span>روبیکا</span>
+        </a>
+      </nav>
+      <span class="social-ribbon-hint">برای سفارش، از هر مسیری راحت‌تری پیام بده</span>
+    </div>
+  </aside>
+
   <header class="desktop-header">
     <nav class="desktop-nav container" aria-label="منوی اصلی">
       <a class="brand" href="#home" aria-label="نفس، خانه"><span class="brand-mark">نَ</span><span><span class="brand-name">نَفَس</span><span class="brand-sub">CARE FOR YOUR HOME</span></span></a>
@@ -246,9 +378,23 @@ const OFFLINE_IMAGES = Object.freeze({
         // تنظیمات مجموعه: شماره‌ها را بدون + و فاصله وارد کنید.
     const CONTACT_PHONE = '';
     const WHATSAPP_NUMBER = '';
+    // آدرس واقعی هر صفحه را اینجا قرار بده؛ تا آن زمان کلیک فقط پیام راهنما نشان می‌دهد.
+    const SOCIAL_LINKS = {
+      instagram: '', // نمونه: https://www.instagram.com/your_page/
+      whatsapp: '',  // یا فقط WHATSAPP_NUMBER را در بالا تنظیم کن
+      telegram: '',  // نمونه: https://t.me/your_channel
+      rubika: ''     // نمونه: https://rubika.ir/your_channel
+    };
     const toast = document.getElementById('toast');
     let toastTimer;
     function showToast(message){toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3000)}
+
+    document.querySelectorAll('[data-social-link]').forEach(link=>{
+      const channel=link.dataset.socialLink;
+      const configuredUrl=(SOCIAL_LINKS[channel]||'').trim() || (channel==='whatsapp' && WHATSAPP_NUMBER.trim() ? `https://wa.me/${WHATSAPP_NUMBER.trim()}` : '');
+      if(configuredUrl){link.href=configuredUrl;link.target='_blank';link.rel='noopener noreferrer';}
+      else link.addEventListener('click',event=>{event.preventDefault();const labels={instagram:'اینستاگرام',whatsapp:'واتساپ',telegram:'تلگرام',rubika:'روبیکا'};showToast(`آدرس ${labels[channel]||'این شبکه'} هنوز در تنظیمات سایت وارد نشده است.`)});
+    });
 
     // تماس: تا قبل از تنظیم شماره واقعی، کاربر به فرم درخواست هدایت می‌شود.
     document.querySelectorAll('[data-phone-link]').forEach(link=>{
